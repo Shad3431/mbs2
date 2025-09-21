@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindBodySpirit — Тело • Дух • Разум</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="./assets/logo.svg" alt="" aria-hidden="true">
+        <div>
+          <h1>MindBodySpirit</h1>
+          <div class="muted">Тело • Дух • Разум — адаптивное веб‑приложение</div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+    </header>
+
+    <div class="badge">
+      <span>Источник ИИ:</span>
+      <label class="switch"><input type="radio" name="ai" id="aiLocal" checked> Локальный</label>
+      <label class="switch"><input type="radio" name="ai" id="aiApi"> Через API (OpenAI/Ollama)</label>
+    </div>
+
+    <main class="shell">
+      <section class="card" data-pane="body" id="pane-body"></section>
+      <section class="card" data-pane="spirit" id="pane-spirit"></section>
+      <section class="card" data-pane="mind" id="pane-mind"></section>
+
+      <aside class="aside">
+        <div class="card"><div class="pad">
+          <h3>Масштабируемость</h3>
+          <p class="muted">Гибкая сетка, <code>clamp()</code>-типографика и карточки. Готово для мобильных.</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3>Про ИИ</h3>
+          <p class="muted">По умолчанию — локальный генератор. Для API включите прокси на своём сервере (<code>/server/server.js</code>) и переключите «Через API».</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3>Дисклеймер</h3>
+          <p class="muted">Информация носит ознакомительный характер и не заменяет консультацию специалиста.</p>
+        </div></div>
+      </aside>
+    </main>
+
+    <footer class="footer">© 2025 MindBodySpirit</footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

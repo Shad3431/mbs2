@@ -1,0 +1,77 @@
+
+:root{
+  --bg: linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0b1020 100%);
+  --card: rgba(255,255,255,.08);
+  --glass: rgba(255,255,255,.06);
+  --text: #e5e7eb;
+  --muted:#94a3b8;
+  --brand:#8b5cf6;
+  --brand2:#22d3ee;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+  color:var(--text); background:var(--bg); background-attachment:fixed;
+}
+.wrap{max-width: min(1100px, 96vw); margin:0 auto; padding:clamp(12px,2vw,24px)}
+
+.header{display:flex; gap:12px; align-items:center; justify-content:space-between; margin:8px 0 16px; flex-wrap:wrap}
+.brand{display:flex; gap:12px; align-items:center}
+.logo{width:40px; height:40px}
+h1{margin:0; font-size:clamp(20px,3vw,32px)}
+.muted{color:var(--muted)}
+
+.tabs{display:flex; gap:8px; flex-wrap:wrap}
+.tabbtn{border:none; padding:10px 14px; border-radius:999px; cursor:pointer; color:#0b1020;
+  background:linear-gradient(135deg,#a78bfa,#22d3ee); font-weight:600; box-shadow:0 3px 14px rgba(0,0,0,.25)}
+.tabbtn[aria-selected="true"]{outline:2px solid rgba(255,255,255,.25)}
+
+.shell{display:grid; grid-template-columns:1fr; gap:16px}
+@media (min-width: 900px){
+  .shell{grid-template-columns: 1fr 360px}
+}
+
+.card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:18px; overflow:hidden; backdrop-filter: blur(10px);
+  box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.card h2,.card h3{margin:0 0 8px}
+.pad{padding:clamp(14px,1.8vw,22px)}
+.result{white-space:pre-wrap; line-height:1.5; font-size:15px}
+.aside{display:grid; gap:12px}
+
+.badge{display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:10px 12px; border-radius:12px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); margin-bottom:12px}
+.switch input{accent-color: var(--brand2)}
+
+.form{display:grid; gap:12px}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+label{font-size:14px; opacity:.9}
+input,select,textarea{width:100%; font:inherit; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04); color:var(--text); outline:none}
+input:focus,select:focus,textarea:focus{border-color:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+
+.actions{display:flex; gap:10px; flex-wrap:wrap}
+.btn{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18); cursor:pointer; backdrop-filter: blur(6px);
+  background:linear-gradient(135deg, rgba(34,211,238,.15), rgba(139,92,246,.15)); color:var(--text)}
+.btn.primary{background:linear-gradient(135deg,#22d3ee,#8b5cf6); color:#0b1020; font-weight:700}
+.btn.ghost{background:transparent}
+
+.kpi{display:grid; grid-template-columns: repeat(3,1fr); gap:10px}
+.kpi .tile{background:var(--glass); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:12px}
+.tile b{display:block; font-size:12px; color:var(--muted)}
+.tile span{font-size:18px}
+
+.art{width:100%; aspect-ratio:16/9; background: radial-gradient(60% 80% at 50% 30%, rgba(255,255,255,.08), rgba(255,255,255,0));
+  display:grid; place-items:center}
+.art img,.art svg{max-width:80%; height:auto}
+
+.footer{opacity:.7; font-size:12px; text-align:center; padding:18px 0}
+
+/* Мобильная адаптация */
+@media (max-width: 600px){
+  .row{grid-template-columns:1fr}
+  .kpi{grid-template-columns:1fr 1fr}
+  .logo{width:32px; height:32px}
+  .badge{gap:8px}
+}
